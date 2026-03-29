@@ -20,7 +20,7 @@ export class InfraStack extends cdk.Stack {
     const powertoolsLayer = lambda.LayerVersion.fromLayerVersionArn(
       this,
       'PowertoolsLayer',
-      `arn:aws:lambda:${cdk.Stack.of(this).region}:094274105915:layer:AWSLambdaPowertoolsTypeScriptV2:1`
+      `arn:aws:lambda:${cdk.Stack.of(this).region}:094274105915:layer:AWSLambdaPowertoolsTypeScriptV2:46`
     );
 
     const httpApi = new apigw.HttpApi(this, "APIGW", {
@@ -28,7 +28,7 @@ export class InfraStack extends cdk.Stack {
     });
 
     const receiverFunction = new NodejsFunction(this, "receiver-function", {
-      runtime: lambda.Runtime.NODEJS_20_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       entry: path.join(__dirname, "../src/receiver/main.ts"),
       handler: "startHandler",
       tracing: lambda.Tracing.ACTIVE,
@@ -43,7 +43,6 @@ export class InfraStack extends cdk.Stack {
         ],
       },
       architecture: lambda.Architecture.ARM_64,
-      logRetention: logs.RetentionDays.ONE_DAY,
       deadLetterQueue: dlq,
       layers: [powertoolsLayer],
       environment: {
